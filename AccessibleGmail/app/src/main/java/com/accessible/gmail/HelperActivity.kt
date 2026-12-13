@@ -1,6 +1,9 @@
 package com.accessible.gmail
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
@@ -64,12 +67,12 @@ class HelperActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Only the bottom 80% of the screen is our window. The top part stays Chrome,
+        // Only the bottom 40% of the screen is our window. The top 60% stays the real web page,
         // so Android keeps the real page available to the accessibility service.
         window.setGravity(Gravity.BOTTOM)
         window.setLayout(
             ViewGroup.LayoutParams.MATCH_PARENT,
-            (resources.displayMetrics.heightPixels * 0.8).toInt()
+            (resources.displayMetrics.heightPixels * 0.4).toInt()
         )
 
         val panel = LinearLayout(this).apply {
@@ -80,14 +83,15 @@ class HelperActivity : Activity() {
 
         panel.addView(TextView(this).apply {
             text = "Gmail signup helper"
-            textSize = 20f
+            textSize = 16f
             setTextColor(Color.BLACK)
         })
 
         panel.addView(row(
             button("Refresh") { refresh(force = true) },
             button("Scroll down") { scroll(true) },
-            button("Scroll up") { scroll(false) }
+            button("Scroll up") { scroll(false) },
+            button("Reopen page") { reopenSignup() }
         ))
         panel.addView(row(
             button("Generate password") { generatePassword() },
@@ -96,7 +100,7 @@ class HelperActivity : Activity() {
         ))
 
         status = TextView(this).apply {
-            textSize = 16f
+            textSize = 14f
             setTextColor(Color.rgb(0, 70, 150))
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
@@ -139,6 +143,23 @@ class HelperActivity : Activity() {
         if (!closing) svc?.showBubble()
     }
 
+    private fun reopenSignup() {
+        val uri = Uri.parse("https://accounts.google.com/signup")
+        try {
+            startActivity(
+                Intent(Intent.ACTION_VIEW, uri)
+                    .setPackage("com.android.chrome")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        } catch (e: ActivityNotFoundException) {
+            startActivity(
+                Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+        // The helper hides; tap the floating "Open Gmail helper" button when the page is up.
+        finish()
+    }
+
     private fun closeHelper() {
         closing = true
         generatedClear()
@@ -159,8 +180,11 @@ class HelperActivity : Activity() {
     private fun button(label: String, action: () -> Unit): Button =
         Button(this).apply {
             text = label
-            textSize = 13f
+            textSize = 12f
             isAllCaps = false
+            minHeight = 0
+            minimumHeight = 0
+            setPadding(dp(4), dp(4), dp(4), dp(4))
             setOnClickListener { action() }
         }
 
