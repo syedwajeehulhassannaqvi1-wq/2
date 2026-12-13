@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Accessible Gmail Creator</string>
+    <string name="accessibility_description">Shows the controls of Google\'s official account signup page in an accessible panel. You type and choose everything yourself. It never bypasses verification.</string>
+</resources>
