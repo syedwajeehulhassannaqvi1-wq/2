@@ -1,7 +1,6 @@
 package com.accessible.gmail
 
 import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -25,18 +24,21 @@ class MainActivity : Activity() {
         }
 
         layout.addView(TextView(this).apply {
-            text = "Accessible Gmail Creator"
+            text = "Accessible Web Helper"
             textSize = 24f
         })
 
         layout.addView(TextView(this).apply {
             textSize = 16f
             text = "Step 1: turn on the accessibility service.\n" +
-                "Step 2: press Start. Google's real signup page opens in your browser, " +
-                "and a helper panel appears at the bottom with every field, checkbox, " +
-                "radio button, dropdown and button of that page.\n" +
-                "You type and choose everything yourself. Verification steps such as " +
-                "CAPTCHA, codes and phone checks must be completed by you."
+                "Step 2: press Start helper, then open any website or app yourself.\n" +
+                "Step 3: tap the yellow button \"Make page accessible\" at the bottom right. " +
+                "A panel opens at the bottom with every field, checkbox, radio button, " +
+                "dropdown and button of that screen, and the real page stays visible above.\n" +
+                "To type, tap a field in the panel: a small box with a keyboard opens. " +
+                "Press OK and the text goes into the real page.\n" +
+                "You do everything yourself. Verification steps such as CAPTCHA and codes " +
+                "are never bypassed. Nothing is stored or sent anywhere."
         })
 
         layout.addView(Button(this).apply {
@@ -61,8 +63,16 @@ class MainActivity : Activity() {
         })
 
         layout.addView(Button(this).apply {
-            text = "2. Start: open Google signup and helper"
-            setOnClickListener { startFlow() }
+            text = "2. Start helper"
+            setOnClickListener {
+                status.text = if (GmailAccessibilityService.showController()) {
+                    "Helper is on. Open your website or app now, then tap the yellow " +
+                        "Make page accessible button."
+                } else {
+                    "The accessibility service is not running yet. Use button 1 and turn on " +
+                        "Accessible Web Helper first."
+                }
+            }
         })
 
         status = TextView(this).apply {
@@ -72,27 +82,5 @@ class MainActivity : Activity() {
         layout.addView(status)
 
         setContentView(ScrollView(this).apply { addView(layout) })
-    }
-
-    private fun startFlow() {
-        if (GmailAccessibilityService.instance == null) {
-            status.text = "The accessibility service is not running yet. " +
-                "Use button 1 and turn on Accessible Gmail Creator first."
-            return
-        }
-        openSignupPage()
-        GmailAccessibilityService.showController()
-        status.text = "Signup page is opening. The helper screen will open by itself in a few seconds. If it does not, press the Open Gmail helper button floating on screen."
-    }
-
-    private fun openSignupPage() {
-        val uri = Uri.parse("https://accounts.google.com/signup")
-        try {
-            startActivity(
-                Intent(Intent.ACTION_VIEW, uri).setPackage("com.android.chrome")
-            )
-        } catch (e: ActivityNotFoundException) {
-            startActivity(Intent(Intent.ACTION_VIEW, uri))
-        }
     }
 }

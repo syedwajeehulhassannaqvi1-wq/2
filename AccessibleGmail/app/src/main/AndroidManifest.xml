@@ -16,13 +16,12 @@
         </activity>
 
         <activity
-            android:name=".HelperActivity"
+            android:name=".InputActivity"
             android:exported="false"
-            android:theme="@style/HelperTheme"
+            android:theme="@android:style/Theme.Material.Light.Dialog"
             android:taskAffinity=""
             android:excludeFromRecents="true"
-            android:launchMode="singleTop"
-            android:windowSoftInputMode="adjustResize"
+            android:windowSoftInputMode="stateAlwaysVisible|adjustResize"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
 
         <service
