@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Accessible Web Helper</string>
+    <string name="accessibility_description">Lists the buttons, checkboxes, dropdowns and text fields of the website or app you have open in an accessible panel, so you can use them. You do everything yourself. Nothing is stored or sent anywhere.</string>
+</resources>
