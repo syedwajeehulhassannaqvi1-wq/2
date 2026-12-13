@@ -30,6 +30,13 @@ class GmailAccessibilityService : AccessibilityService() {
             "org.mozilla.firefox",
             "com.microsoft.emmx",
             "com.brave.browser",
+            "com.chrome.beta",
+            "com.chrome.dev",
+            "com.chrome.canary",
+            "com.opera.browser",
+            "com.kiwibrowser.browser",
+            "com.vivaldi.browser",
+            "com.duckduckgo.mobile.android",
             "com.google.android.gms"
         )
 
@@ -162,6 +169,13 @@ class GmailAccessibilityService : AccessibilityService() {
             if (r != null && isPagePackage(r)) roots.add(r)
         }
         return roots
+    }
+
+    fun diagnostics(): String {
+        val ws = windows
+        val pkgs = ws?.mapNotNull { it.root?.packageName?.toString() } ?: emptyList()
+        return "Debug: windows seen ${ws?.size ?: 0}, apps: " +
+            (if (pkgs.isEmpty()) "none" else pkgs.joinToString(", ")) + "."
     }
 
     fun scanControls(): List<Control> {

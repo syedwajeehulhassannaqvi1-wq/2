@@ -8,6 +8,7 @@ import android.os.Looper
 import android.text.Editable
 import android.text.InputType
 import android.text.TextWatcher
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -48,6 +49,7 @@ class HelperActivity : Activity() {
     private var signature = ""
     private var pendingConfirm: String? = null
     private var closing = false
+    private var retries = 0
     private val passwordEdits = mutableListOf<EditText>()
 
     private val refreshRunnable = Runnable { refresh(force = true) }
@@ -62,12 +64,12 @@ class HelperActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-
-        // Transparent strip on top so the real page stays visible behind.
-        root.addView(
-            View(this).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO },
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 0.2f)
+        // Only the bottom 80% of the screen is our window. The top part stays Chrome,
+        // so Android keeps the real page available to the accessibility service.
+        window.setGravity(Gravity.BOTTOM)
+        window.setLayout(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            (resources.displayMetrics.heightPixels * 0.8).toInt()
         )
 
         val panel = LinearLayout(this).apply {
@@ -75,10 +77,6 @@ class HelperActivity : Activity() {
             setBackgroundColor(Color.WHITE)
             setPadding(dp(10), dp(6), dp(10), dp(6))
         }
-        root.addView(
-            panel,
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 0.8f)
-        )
 
         panel.addView(TextView(this).apply {
             text = "Gmail signup helper"
@@ -117,7 +115,7 @@ class HelperActivity : Activity() {
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
         )
 
-        setContentView(root)
+        setContentView(panel)
     }
 
     override fun onResume() {
@@ -128,8 +126,9 @@ class HelperActivity : Activity() {
             handler.removeCallbacks(autoRunnable)
             handler.post(autoRunnable)
         }
+        retries = 0
         say("Reading the page.")
-        handler.postDelayed(refreshRunnable, 600)
+        handler.postDelayed(refreshRunnable, 800)
     }
 
     override fun onPause() {
@@ -217,11 +216,17 @@ class HelperActivity : Activity() {
         signature = signatureOf(controls)
 
         if (controls.none { it.kind != Kind.INFO }) {
+            val diag = GmailAccessibilityService.instance?.diagnostics() ?: ""
             say(
-                "No form controls found. The page may still be loading, or Google may have " +
-                    "changed it. Tap Refresh, or tap Back to page and use it directly with TalkBack."
+                "No form controls found yet. The page may still be loading. $diag " +
+                    "Tap Refresh, or tap Back to page and use it directly with TalkBack."
             )
+            if (retries < 6) {
+                retries++
+                scheduleRefresh(2000)
+            }
         } else {
+            retries = 0
             say(describePage(controls))
         }
         controls.forEach { addRow(it) }
