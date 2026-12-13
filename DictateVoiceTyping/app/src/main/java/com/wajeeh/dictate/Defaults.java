@@ -1,0 +1,201 @@
+package com.wajeeh.dictate;
+
+/** Small starter lists. They are used ONLY when the TXT file of a language is missing or empty (the file is then created with these words). Your existing big files are never touched. */
+final class Defaults {
+    private Defaults() {}
+
+    static final String URDU = """
+# Urdu + English dictionary
+# Format: urdu spelling=English word   (lines starting with # are ignored)
+# The word after the = sign can also be Urdu, so a wrong Urdu word is fixed with the right Urdu word:
+#   urdu wrong spelling=urdu correct word
+# Several wrong spellings of one word can be written in one line, separated by | :
+#   wrong one|wrong two=correct word
+# Add your own words at the end of the file or use "add word to dictionary".
+واٹس ایپ=WhatsApp
+واٹس اپ=WhatsApp
+وٹس ایپ=WhatsApp
+وٹس اپ=WhatsApp
+فیس بک=Facebook
+یوٹیوب=YouTube
+گوگل=Google
+گوگل کروم=Google Chrome
+انسٹاگرام=Instagram
+ٹیلیگرام=Telegram
+جی میل=Gmail
+جی میل ڈاٹ کام=gmail.com
+پلے اسٹور=Play Store
+اینڈرائیڈ=Android
+آئی فون=iPhone
+چیٹ جی پی ٹی=ChatGPT
+کلاڈ=Claude
+جیمنی=Gemini
+ٹاک بیک=TalkBack
+اسکرین ریڈر=screen reader
+موبائل=mobile
+فون=phone
+کمپیوٹر=computer
+لیپ ٹاپ=laptop
+کی بورڈ=keyboard
+اسکرین=screen
+بیٹری=battery
+چارجر=charger
+ہیڈ فون=headphones
+وائی فائی=WiFi
+بلوٹوتھ=Bluetooth
+انٹرنیٹ=internet
+ایپ=app
+ایپس=apps
+ایپلیکیشن=application
+اپڈیٹ=update
+اپ ڈیٹ=update
+انسٹال=install
+ڈاؤن لوڈ=download
+آن لائن=online
+پاس ورڈ=password
+اکاؤنٹ=account
+سیٹنگ=settings
+سیٹنگز=settings
+نوٹیفکیشن=notification
+فائل=file
+فولڈر=folder
+لنک=link
+شیئر=share
+کاپی=copy
+پیسٹ=paste
+ڈیلیٹ=delete
+سیو=save
+میسج=message
+چیٹ=chat
+گروپ=group
+ویڈیو=video
+آڈیو=audio
+کال=call
+نمبر=number
+اوکے=OK
+ہیلو=hello
+تھینک یو=thank you
+سوری=sorry
+پلیز=please
+ای میل=email
+ایمیل=email
+""";
+
+    static final String HINDI = """
+# Hindi + English dictionary
+# Format: hindi spelling=English word   (lines starting with # are ignored)
+# Add your own words at the end of the file or use "add word to dictionary".
+व्हाट्सएप=WhatsApp
+व्हाट्सऐप=WhatsApp
+वाट्सएप=WhatsApp
+वॉट्सएप=WhatsApp
+फेसबुक=Facebook
+यूट्यूब=YouTube
+गूगल=Google
+गूगल क्रोम=Google Chrome
+इंस्टाग्राम=Instagram
+टेलीग्राम=Telegram
+जीमेल=Gmail
+प्ले स्टोर=Play Store
+एंड्रॉइड=Android
+आईफोन=iPhone
+चैट जीपीटी=ChatGPT
+क्लॉड=Claude
+जेमिनी=Gemini
+टॉकबैक=TalkBack
+स्क्रीन रीडर=screen reader
+मोबाइल=mobile
+फोन=phone
+कंप्यूटर=computer
+लैपटॉप=laptop
+कीबोर्ड=keyboard
+स्क्रीन=screen
+बैटरी=battery
+चार्जर=charger
+हेडफोन=headphones
+वाईफाई=WiFi
+ब्लूटूथ=Bluetooth
+इंटरनेट=internet
+ऐप=app
+ऐप्स=apps
+एप्लिकेशन=application
+अपडेट=update
+इंस्टॉल=install
+डाउनलोड=download
+ऑनलाइन=online
+पासवर्ड=password
+अकाउंट=account
+सेटिंग=settings
+सेटिंग्स=settings
+नोटिफिकेशन=notification
+फाइल=file
+फोल्डर=folder
+लिंक=link
+शेयर=share
+कॉपी=copy
+पेस्ट=paste
+डिलीट=delete
+सेव=save
+मैसेज=message
+चैट=chat
+ग्रुप=group
+वीडियो=video
+ऑडियो=audio
+कॉल=call
+नंबर=number
+ओके=OK
+हेलो=hello
+थैंक यू=thank you
+सॉरी=sorry
+प्लीज=please
+ईमेल=email
+""";
+
+    static final String ENGLISH = """
+# English dictionary
+# Format: spoken or misheard word=correct word   (lines starting with # are ignored)
+# Capital letters are ignored when matching. Add your own corrections at the end of the file.
+whatsapp=WhatsApp
+whats app=WhatsApp
+youtube=YouTube
+you tube=YouTube
+facebook=Facebook
+face book=Facebook
+instagram=Instagram
+telegram=Telegram
+gmail=Gmail
+g mail=Gmail
+google=Google
+chatgpt=ChatGPT
+chat gpt=ChatGPT
+claude=Claude
+gemini=Gemini
+iphone=iPhone
+android=Android
+wifi=WiFi
+wi fi=WiFi
+bluetooth=Bluetooth
+talkback=TalkBack
+talk back=TalkBack
+nvda=NVDA
+jieshuo=Jieshuo
+pdf=PDF
+url=URL
+apk=APK
+api=API
+ok=OK
+dont=don't
+cant=can't
+wont=won't
+isnt=isn't
+didnt=didn't
+doesnt=doesn't
+wasnt=wasn't
+couldnt=couldn't
+shouldnt=shouldn't
+wouldnt=wouldn't
+thats=that's
+im=I'm
+ive=I've
+""";
+}
