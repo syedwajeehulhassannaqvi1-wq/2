@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">Dictate Voice Typing</string>
-    <string name="service_label">Dictate Voice Typing</string>
-    <string name="service_description">Shows a Dictate button next to text fields. Press it, speak, and your words are typed into the text field after being corrected from your dictionary TXT files.</string>
-</resources>
