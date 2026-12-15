@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.wajeeh.dictate'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.wajeeh.dictate"
+        minSdk 24
+        targetSdk 34
+        versionCode 24
+        versionName "4.2"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // One fixed signing key kept in the project: every new APK is signed the same way, so the phone
+    // installs it OVER the old app (no uninstall needed, settings and words are kept).
+    signingConfigs {
+        dictate {
+            storeFile file('../keystore/dictate.jks')
+            storePassword 'dictate123'
+            keyAlias 'dictate'
+            keyPassword 'dictate123'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.dictate
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.dictate
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
